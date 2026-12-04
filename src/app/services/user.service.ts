@@ -31,10 +31,12 @@ export class UserService {
 	}
 
 	loadUsers(): Observable<IUser[] | Error> {
+		
 		this.loaderService.showLoader();
 
 		const usersFromStorage: IUser[] | null = this.localStorageService.getData<IUser[]>(this.localStorageService.USERS_KEY);
 		if (usersFromStorage?.length) {
+			this.setUsers(usersFromStorage);
 			return of(usersFromStorage).pipe( takeUntilDestroyed(this.destroyRef) );
 		}
 

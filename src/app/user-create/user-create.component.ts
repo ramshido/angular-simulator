@@ -37,8 +37,8 @@ export class UserCreateComponent {
 
 	fb: NonNullableFormBuilder = inject(NonNullableFormBuilder);
 
-	form: FormGroup<IUserForm> = this.fb.group({
-		name: this.fb.control('', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]),
+	readonly form: FormGroup<IUserForm> = this.fb.group({
+		name: this.fb.control('', [Validators.required, Validators.minLength(2), Validators.maxLength(15)]),
 		username: this.fb.control('', [Validators.required, Validators.minLength(3), Validators.maxLength(30)]),
 		email: this.fb.control('', [Validators.required, Validators.email, Validators.maxLength(100)]),
 		address: this.fb.group({

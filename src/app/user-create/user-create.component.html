@@ -1,6 +1,11 @@
 <div class="form-wrapper">
 	<form class="user-form" id="user-from" [formGroup]="form">
 		<input id="user-form-name" type="text" class="user-form__input" placeholder="Name" formControlName="name">
+		@if (form.controls.name.invalid && form.controls.name.touched) {
+			@if (form.controls.name.hasError('minlength')) { <div id="validation-subtitle-min-length" class="validation-subtitle-min-length">Мин. кол. символов 2</div> }
+		  @if (form.controls.name.hasError('maxlength')) { <div id="validation-subtitle-min-length" class="validation-subtitle-min-length">Макс. кол. символов 15</div> }
+		}
+
 		<input id="user-form-user-name" type="text" class="user-form__input" placeholder="User name" formControlName="username">
 		<input id="user-form-email" type="email" class="user-form__input" placeholder="Email" formControlName="email">
 		<input id="user-form-phone" type="number" class="user-form__input" placeholder="Phone" formControlName="phone">

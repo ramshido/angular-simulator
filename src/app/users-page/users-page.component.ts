@@ -22,17 +22,16 @@ export class UsersPageComponent {
 	search$: BehaviorSubject<string> = new BehaviorSubject<string>('');
 
 	filteredUsers$: Observable<IUser[]> = combineLatest([this.users$, this.search$]).pipe(
-		map(([users, search]) => {
-			if (search) {
-				return users.filter((user) => user.name.trim().toLowerCase().includes(search));
+		map(([users, searched]) => {
+			if (searched) {
+				return users.filter((user) => user.name.trim().toLowerCase().includes(searched));
 			}
 			return users;
 		})
 	);
 
 	constructor() {
-		this.userService.loadUsers()
-		.subscribe()
+		this.userService.loadUsers().subscribe();
 	}
 
 	onDeleteUser(id: number): void {
