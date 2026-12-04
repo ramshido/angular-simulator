@@ -26,7 +26,7 @@ export class AppComponent {
 
 	selectedItemId: number = 0;
 	status: string = '';
-	
+
 	constructor() {
 		this.setLastVisitDate();
 		this.setVisitCount();
@@ -60,4 +60,64 @@ export class AppComponent {
 
 }
 
+// function flatten(...array: any[]): any[] {
 
+// 	const result: any[] = [];
+
+// 	const arrayClone = array;
+
+// 	for (let i = 0; i <= arrayClone.length; i++) {
+// 		if (Array.isArray(arrayClone[i])) {
+
+// 			if (arrayClone[i].length > 1) { 
+// 				//@ts-ignore
+// 				[ arrayClone[i], ...rest ] = [ ...arrayClone[i] ]; // 6, [7]
+// 				//@ts-ignore
+// 				arrayClone.push( rest );
+// 				i--;
+// 				continue;
+// 			}
+
+// 			[ arrayClone[i] ] = [ ...arrayClone[i] ];
+// 			i--;		
+// 		} else {
+// 			result.push(array[i]);
+// 		}
+// 	}
+
+// 	return result;
+// }
+
+// console.log(flatten(1, 2, [[9]], 4, 5, [6, [7]])); 
+
+
+// function foo() {
+// 	//@ts-ignore
+// 	console.log('foo', this);
+// }
+
+// class Bro {
+// 	hope() {
+// 		console.log(this)
+// 		const x = {
+// 			age: 34,
+// 			sayHello() {
+// 				console.log('hello world');
+// 				const func1 = foo;
+// 				func1();
+// 			},
+// 		};
+// 		x.sayHello()
+// 	}
+// }
+
+// const a1 = new Bro()
+
+// class BigBro {
+// 	//@ts-ignore
+// 	constructor(fnc) {
+// 		fnc()
+// 	}
+// }
+
+// const bigBro1 = new BigBro(a1.hope)
